@@ -1,0 +1,103 @@
+@import "tailwindcss";
+
+:root {
+  --gs-beige: #F1C99B;
+  --gs-navy: #29236F;
+  --gs-navy-muted: #555184;
+  --gs-orange: #D58218;
+  --gs-orange-hover: #B86E10;
+  --gs-green: #10A982;
+  --gs-cream: #FAF8F5;
+  --gs-white: #FFFFFF;
+  --gs-border: #E8E0D5;
+}
+
+@theme {
+  --color-gs-beige: #F1C99B;
+  --color-gs-navy: #29236F;
+  --color-gs-navy-muted: #555184;
+  --color-gs-orange: #D58218;
+  --color-gs-orange-hover: #B86E10;
+  --color-gs-green: #10A982;
+  --color-gs-cream: #FAF8F5;
+  --color-gs-border: #E8E0D5;
+  --font-sans: 'Geist', 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+  --font-editorial: 'Playfair Display', Georgia, Cambria, 'Times New Roman', serif;
+  --font-banner: 'Syne', 'Inter', sans-serif;
+}
+
+@layer base {
+  html {
+    font-family: var(--font-sans);
+    color: var(--gs-navy);
+    scroll-behavior: smooth;
+  }
+
+  body {
+    font-family: 'Geist', 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+    overflow-x: hidden;
+    background-color: #FAF8F5;
+    background-image:
+      radial-gradient(at 15% 10%, rgba(99, 102, 241, 0.05) 0px, transparent 50%),
+      radial-gradient(at 85% 15%, rgba(245, 158, 11, 0.07) 0px, transparent 50%);
+    min-height: 100vh;
+    color: var(--gs-navy);
+  }
+
+  /* Hide Microsoft Edge's built-in password reveal icon so only our toggle renders */
+  input::-ms-reveal,
+  input::-ms-clear {
+    display: none;
+  }
+}
+
+.font-editorial {
+  font-family: var(--font-editorial);
+}
+
+.font-banner {
+  font-family: var(--font-banner);
+}
+
+@keyframes gs-float {
+  0%,
+  100% {
+    transform: translateY(0px);
+  }
+  50% {
+    transform: translateY(-6px);
+  }
+}
+
+@keyframes gs-fade-up {
+  from {
+    opacity: 0;
+    transform: translateY(14px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0px);
+  }
+}
+
+.animate-gs-float {
+  animation: gs-float 6s ease-in-out infinite;
+}
+
+.animate-gs-fade-up {
+  animation: gs-fade-up 0.55s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  .animate-gs-float,
+  .animate-gs-fade-up {
+    animation: none;
+  }
+}
+body, button, input, select, textarea, span, p, a, label {
+  font-family: 'Geist', system-ui, -apple-system, sans-serif;
+}

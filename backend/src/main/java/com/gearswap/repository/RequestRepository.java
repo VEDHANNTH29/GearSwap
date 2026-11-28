@@ -31,4 +31,13 @@ public interface RequestRepository extends JpaRepository<Request, Long> {
 
     @Modifying(clearAutomatically = true, flushAutomatically = true)
     void deleteByItemId(Long itemId);
+
+    @Modifying(clearAutomatically = true, flushAutomatically = true)
+    @Query("""
+        DELETE FROM Request r
+        WHERE r.requester.id = :userId
+           OR r.owner.id = :userId
+           OR r.item.id IN (SELECT i.id FROM Item i WHERE i.owner.id = :userId)
+        """)
+    void deleteAllByUserInvolved(@Param("userId") Long userId);
 }

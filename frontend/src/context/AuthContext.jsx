@@ -1,6 +1,7 @@
 import { createContext, useCallback, useContext, useEffect, useState } from 'react';
 import {
   completeStudentProfile,
+  deleteCurrentUserAccount,
   getCurrentUser,
   googleAuth,
   loginStudent,
@@ -117,6 +118,12 @@ export function AuthProvider({ children }) {
     return data;
   };
 
+  const deleteAccount = async () => {
+    const data = await deleteCurrentUserAccount(token);
+    logout();
+    return data;
+  };
+
   const value = {
     user,
     token,
@@ -128,6 +135,7 @@ export function AuthProvider({ children }) {
     verifyEmailOtp,
     loginWithGoogle,
     completeProfile,
+    deleteAccount,
     logout,
   };
 

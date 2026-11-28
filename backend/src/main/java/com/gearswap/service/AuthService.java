@@ -33,6 +33,7 @@ public class AuthService {
         "8901234567"
     );
     private static final int OTP_EXPIRY_MINUTES = 10;
+    private static final int MAX_OTP_ATTEMPTS = 5;
 
     private final SecureRandom secureRandom = new SecureRandom();
 
@@ -72,28 +73,46 @@ public class AuthService {
 
         String validatedWhatsapp = normalizeAndValidateIndianWhatsapp(req.getWhatsappNumber());
 
-        if (userRepository.existsByEmail(normalizedEmail)) {
-            throw new ConflictException("An account with this email is already registered.");
-        }
-
-        String otpCode = generateSixDigitOtp();
+        String rawOtp = generateSixDigitOtp();
+        String hashedOtp = passwordEncoder.encode(rawOtp);
         LocalDateTime otpExpiry = LocalDateTime.now().plusMinutes(OTP_EXPIRY_MINUTES);
 
-        User user = User.builder()
-            .name(trimmedName)
-            .email(normalizedEmail)
-            .password(passwordEncoder.encode(req.getPassword()))
-            .department(trimmedDepartment)
-            .whatsappNumber(validatedWhatsapp)
-            .isEmailVerified(false)
-            .isCollegeVerified(User.isCollegeDomain(normalizedEmail))
-            .otpCode(otpCode)
-            .otpExpiry(otpExpiry)
-            .authProvider("LOCAL")
-            .build();
+        Optional<User> existingOpt = userRepository.findByEmail(normalizedEmail);
+        User user;
+
+        if (existingOpt.isPresent()) {
+            User existing = existingOpt.get();
+            if (existing.isEmailVerified()) {
+                throw new ConflictException("An account with this email is already registered.");
+            }
+            existing.setName(trimmedName);
+            existing.setPassword(passwordEncoder.encode(req.getPassword()));
+            existing.setDepartment(trimmedDepartment);
+            existing.setWhatsappNumber(validatedWhatsapp);
+            existing.setCollegeVerified(User.isCollegeDomain(normalizedEmail));
+            existing.setAuthProvider("LOCAL");
+            existing.setOtpCode(hashedOtp);
+            existing.setOtpExpiry(otpExpiry);
+            existing.setOtpAttempts(0);
+            user = existing;
+        } else {
+            user = User.builder()
+                .name(trimmedName)
+                .email(normalizedEmail)
+                .password(passwordEncoder.encode(req.getPassword()))
+                .department(trimmedDepartment)
+                .whatsappNumber(validatedWhatsapp)
+                .isEmailVerified(false)
+                .isCollegeVerified(User.isCollegeDomain(normalizedEmail))
+                .otpCode(hashedOtp)
+                .otpExpiry(otpExpiry)
+                .otpAttempts(0)
+                .authProvider("LOCAL")
+                .build();
+        }
 
         User saved = userRepository.save(user);
-        otpEmailService.sendOtpEmail(saved.getEmail(), otpCode);
+        otpEmailService.sendOtpEmail(saved.getEmail(), rawOtp);
 
         return AuthResponse.builder()
             .message("Verification OTP sent to your email. Please enter the 6-digit code.")
@@ -102,7 +121,7 @@ public class AuthService {
             .build();
     }
 
-    @Transactional
+    @Transactional(noRollbackFor = BadRequestException.class)
     public AuthResponse verifyOtp(VerifyOtpRequest req) {
         if (req == null || isBlank(req.getEmail()) || isBlank(req.getOtp())) {
             throw new BadRequestException("Email and 6-digit OTP code are required.");
@@ -128,17 +147,45 @@ public class AuthService {
                 .build();
         }
 
-        if (user.getOtpCode() == null || !user.getOtpCode().equals(trimmedOtp)) {
-            throw new BadRequestException("Invalid 6-digit OTP code.");
+        if (user.getOtpCode() == null || user.getOtpExpiry() == null) {
+            throw new BadRequestException("No active verification code found. Please request a new OTP.");
         }
 
-        if (user.getOtpExpiry() == null || user.getOtpExpiry().isBefore(LocalDateTime.now())) {
+        if (user.getOtpExpiry().isBefore(LocalDateTime.now())) {
+            user.setOtpCode(null);
+            user.setOtpExpiry(null);
+            user.setOtpAttempts(0);
+            userRepository.save(user);
             throw new BadRequestException("OTP code has expired. Please request a new code.");
+        }
+
+        int currentAttempts = user.getOtpAttempts() != null ? user.getOtpAttempts() : 0;
+        if (currentAttempts >= MAX_OTP_ATTEMPTS) {
+            user.setOtpCode(null);
+            user.setOtpExpiry(null);
+            user.setOtpAttempts(0);
+            userRepository.save(user);
+            throw new BadRequestException("Too many failed OTP attempts. Please request a new OTP.");
+        }
+
+        if (!passwordEncoder.matches(trimmedOtp, user.getOtpCode())) {
+            int nextAttempts = currentAttempts + 1;
+            if (nextAttempts >= MAX_OTP_ATTEMPTS) {
+                user.setOtpCode(null);
+                user.setOtpExpiry(null);
+                user.setOtpAttempts(0);
+                userRepository.save(user);
+                throw new BadRequestException("Too many failed OTP attempts. Please request a new OTP.");
+            }
+            user.setOtpAttempts(nextAttempts);
+            userRepository.save(user);
+            throw new BadRequestException("Invalid 6-digit OTP code.");
         }
 
         user.setEmailVerified(true);
         user.setOtpCode(null);
         user.setOtpExpiry(null);
+        user.setOtpAttempts(0);
         User saved = userRepository.save(user);
 
         String token = jwtUtil.generateToken(saved.getId());
@@ -166,8 +213,9 @@ public class AuthService {
         }
 
         String freshOtp = generateSixDigitOtp();
-        user.setOtpCode(freshOtp);
+        user.setOtpCode(passwordEncoder.encode(freshOtp));
         user.setOtpExpiry(LocalDateTime.now().plusMinutes(OTP_EXPIRY_MINUTES));
+        user.setOtpAttempts(0);
         userRepository.save(user);
 
         otpEmailService.sendOtpEmail(user.getEmail(), freshOtp);
@@ -277,6 +325,7 @@ public class AuthService {
             user.setEmailVerified(true);
             user.setOtpCode(null);
             user.setOtpExpiry(null);
+            user.setOtpAttempts(0);
             dirty = true;
         }
         if (!user.isCollegeVerified() && User.isCollegeDomain(normalizedEmail)) {
@@ -348,7 +397,7 @@ public class AuthService {
     }
 
     private String generateSixDigitOtp() {
-        return String.valueOf(100000 + secureRandom.nextInt(900000));
+        return String.format("%06d", 100000 + secureRandom.nextInt(900000));
     }
 
     private boolean isBlank(String val) {

@@ -48,4 +48,23 @@ public interface ItemRepository extends JpaRepository<Item, Long>, JpaSpecificat
         @Param("ownerId") Long ownerId,
         @Param("status") String status
     );
+
+    @Modifying(clearAutomatically = true, flushAutomatically = true)
+    @Query("DELETE FROM Item i WHERE i.owner.id = :ownerId")
+    void deleteAllByOwnerId(@Param("ownerId") Long ownerId);
+
+    @Modifying(clearAutomatically = true, flushAutomatically = true)
+    @Query("""
+        UPDATE Item i
+        SET i.status = 'Available'
+        WHERE i.owner.id <> :requesterId
+          AND i.status = 'Requested'
+          AND EXISTS (
+              SELECT r.id FROM Request r
+              WHERE r.item.id = i.id
+                AND r.requester.id = :requesterId
+                AND r.status IN ('Pending', 'Approved')
+          )
+        """)
+    int releaseItemsRequestedByUser(@Param("requesterId") Long requesterId);
 }

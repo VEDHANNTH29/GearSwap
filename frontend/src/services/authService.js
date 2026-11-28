@@ -145,3 +145,20 @@ export const getCurrentUser = async (token) => {
 
   return data;
 };
+
+export const deleteCurrentUserAccount = async (token) => {
+  const response = await fetch(`${API_BASE_URL}/api/users/me`, {
+    method: 'DELETE',
+    headers: {
+      Authorization: `Bearer ${token}`,
+    },
+  });
+
+  const data = await parseJsonSafely(response);
+
+  if (!response.ok) {
+    throw new Error(data.message || 'Failed to delete account. Please try again.');
+  }
+
+  return data;
+};

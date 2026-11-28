@@ -1,13 +1,16 @@
 import {
+  AlertTriangle,
   ArrowLeft,
   ChevronDown,
   ListChecks,
+  Loader2,
   LogIn,
   LogOut,
   Menu,
   Package,
   Plus,
   Search,
+  Trash2,
   X,
 } from 'lucide-react';
 import { useEffect, useRef, useState } from 'react';
@@ -19,7 +22,7 @@ import BrandLogo from './BrandLogo';
 import CollegeVerifiedBadge from './CollegeVerifiedBadge';
 
 export default function Navbar() {
-  const { user, token, isAuthenticated, logout } = useAuth();
+  const { user, token, isAuthenticated, logout, deleteAccount } = useAuth();
   const navigate = useNavigate();
   const location = useLocation();
 
@@ -28,6 +31,9 @@ export default function Navbar() {
   const [searchOpen, setSearchOpen] = useState(false);
   const [quickSearch, setQuickSearch] = useState('');
   const [pendingCount, setPendingCount] = useState(0);
+  const [deleteModalOpen, setDeleteModalOpen] = useState(false);
+  const [isDeletingAccount, setIsDeletingAccount] = useState(false);
+  const [deleteError, setDeleteError] = useState('');
 
   const navRef = useRef(null);
   const searchInputRef = useRef(null);
@@ -82,6 +88,29 @@ export default function Navbar() {
     setPendingCount(0);
     logout();
     navigate('/login', { replace: true });
+  };
+
+  const openDeleteAccountModal = () => {
+    setOpenMenu(null);
+    setMobileMenuOpen(false);
+    setDeleteError('');
+    setDeleteModalOpen(true);
+  };
+
+  const handleConfirmDeleteAccount = async () => {
+    if (isDeletingAccount) return;
+    setIsDeletingAccount(true);
+    setDeleteError('');
+    try {
+      await deleteAccount();
+      setDeleteModalOpen(false);
+      setPendingCount(0);
+      navigate('/login', { replace: true });
+    } catch (apiError) {
+      setDeleteError(apiError.message || 'Unable to delete account. Please try again.');
+    } finally {
+      setIsDeletingAccount(false);
+    }
   };
 
   const navigateWithFilter = (key, value) => {
@@ -432,8 +461,16 @@ export default function Navbar() {
                     <div className="my-1 border-t border-[#E6DDD0]" />
                     <button
                       type="button"
-                      onClick={handleLogout}
+                      onClick={openDeleteAccountModal}
                       className="flex w-full items-center gap-2 rounded-lg px-3 py-2 text-left text-sm font-medium text-rose-700 hover:bg-rose-50 transition-colors cursor-pointer"
+                    >
+                      <Trash2 className="h-4 w-4" />
+                      <span>Delete Account</span>
+                    </button>
+                    <button
+                      type="button"
+                      onClick={handleLogout}
+                      className="flex w-full items-center gap-2 rounded-lg px-3 py-2 text-left text-sm font-medium text-[#555184] hover:bg-[#F8F6F1] hover:text-[#29236F] transition-colors cursor-pointer"
                     >
                       <LogOut className="h-4 w-4" />
                       <span>Logout</span>
@@ -571,14 +608,24 @@ export default function Navbar() {
                 </div>
               </div>
 
-              <button
-                type="button"
-                onClick={handleLogout}
-                className="flex w-full items-center justify-center gap-2 rounded-lg border border-rose-200 bg-rose-50 px-3 py-2 text-sm font-semibold text-rose-700 cursor-pointer"
-              >
-                <LogOut className="h-4 w-4" />
-                <span>Logout</span>
-              </button>
+              <div className="space-y-2">
+                <button
+                  type="button"
+                  onClick={openDeleteAccountModal}
+                  className="flex w-full items-center justify-center gap-2 rounded-lg border border-rose-200 bg-rose-50 px-3 py-2 text-sm font-semibold text-rose-700 cursor-pointer"
+                >
+                  <Trash2 className="h-4 w-4" />
+                  <span>Delete Account</span>
+                </button>
+                <button
+                  type="button"
+                  onClick={handleLogout}
+                  className="flex w-full items-center justify-center gap-2 rounded-lg border border-[#E6DDD0] bg-white px-3 py-2 text-sm font-semibold text-[#29236F] cursor-pointer"
+                >
+                  <LogOut className="h-4 w-4" />
+                  <span>Logout</span>
+                </button>
+              </div>
             </>
           ) : (
             <>
@@ -609,6 +656,70 @@ export default function Navbar() {
               </Link>
             </>
           )}
+        </div>
+      )}
+
+      {deleteModalOpen && (
+        <div
+          className="fixed inset-0 z-50 flex items-center justify-center p-4"
+          role="dialog"
+          aria-modal="true"
+          aria-labelledby="delete-account-title"
+        >
+          <div
+            className="fixed inset-0 bg-stone-950/40 backdrop-blur-sm"
+            onClick={() => {
+              if (!isDeletingAccount) setDeleteModalOpen(false);
+            }}
+          />
+          <div className="relative z-10 w-full max-w-md rounded-2xl border border-white/60 bg-white/95 p-6 shadow-2xl backdrop-blur-xl space-y-4">
+            <div className="flex items-start gap-3">
+              <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-rose-100 text-rose-600">
+                <AlertTriangle className="h-5 w-5" />
+              </div>
+              <div>
+                <h2
+                  id="delete-account-title"
+                  className="font-editorial text-lg font-bold text-[#29236F]"
+                >
+                  Permanently Delete Account?
+                </h2>
+                <p className="mt-1 text-sm text-[#555184]">
+                  This action cannot be undone. All your profile data, listed gear items,
+                  and exchange requests will be permanently erased from GearSwap.
+                </p>
+              </div>
+            </div>
+
+            {deleteError && (
+              <p
+                role="alert"
+                className="rounded-xl border border-rose-200 bg-rose-50 px-3.5 py-2.5 text-sm text-rose-800"
+              >
+                {deleteError}
+              </p>
+            )}
+
+            <div className="flex items-center justify-end gap-2.5 pt-2">
+              <button
+                type="button"
+                disabled={isDeletingAccount}
+                onClick={() => setDeleteModalOpen(false)}
+                className="rounded-lg border border-[#E8E0D5] bg-white px-4 py-2 text-sm font-semibold text-[#555184] hover:bg-[#F8F6F1] disabled:opacity-50 cursor-pointer"
+              >
+                Cancel
+              </button>
+              <button
+                type="button"
+                disabled={isDeletingAccount}
+                onClick={handleConfirmDeleteAccount}
+                className="inline-flex items-center gap-1.5 rounded-lg bg-rose-600 px-4 py-2 text-sm font-semibold text-white hover:bg-rose-700 disabled:opacity-60 transition-colors cursor-pointer"
+              >
+                {isDeletingAccount && <Loader2 className="h-4 w-4 animate-spin" />}
+                <span>{isDeletingAccount ? 'Deleting...' : 'Delete Permanently'}</span>
+              </button>
+            </div>
+          </div>
         </div>
       )}
     </header>

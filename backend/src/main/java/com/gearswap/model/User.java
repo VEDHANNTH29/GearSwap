@@ -46,11 +46,15 @@ public class User {
     @Column(name = "is_college_verified", nullable = false)
     private boolean isCollegeVerified = false;
 
-    @Column(name = "otp_code", length = 10)
+    @Column(name = "otp_code", length = 100)
     private String otpCode;
 
     @Column(name = "otp_expiry")
     private LocalDateTime otpExpiry;
+
+    @Builder.Default
+    @Column(name = "otp_attempts")
+    private Integer otpAttempts = 0;
 
     @Builder.Default
     @Column(name = "auth_provider", nullable = false, length = 20)
@@ -89,6 +93,9 @@ public class User {
         }
         if (this.isFlagged == null) {
             this.isFlagged = false;
+        }
+        if (this.otpAttempts == null) {
+            this.otpAttempts = 0;
         }
         if (this.createdAt == null) {
             this.createdAt = LocalDateTime.now();

@@ -150,10 +150,10 @@ export default function RequestsDashboard() {
             role="tab"
             aria-selected={activeTab === 'incoming'}
             onClick={() => setActiveTab('incoming')}
-            className={`inline-flex items-center gap-2 rounded-lg px-4 py-2 text-sm font-semibold transition-colors cursor-pointer ${
+            className={`inline-flex items-center justify-center gap-2.5 px-5 py-2.5 rounded-xl text-sm font-semibold transition-all duration-200 border shadow-xs cursor-pointer ${
               activeTab === 'incoming'
-                ? 'bg-[#29236F] text-white'
-                : 'border border-[#E8E0D5] bg-[#F8F6F1] text-[#555184] hover:text-[#29236F]'
+                ? 'bg-[#1E1B4B] text-white border-[#1E1B4B] shadow-sm'
+                : 'bg-[#F4ECE1] text-[#1E1B4B] border-[#E2D4C0] hover:bg-[#EAE0D1]'
             }`}
           >
             <Inbox className="h-4 w-4" />
@@ -162,8 +162,8 @@ export default function RequestsDashboard() {
               <span
                 className={`rounded-full px-2 py-0.5 text-xs font-bold ${
                   activeTab === 'incoming'
-                    ? 'bg-[#D58218] text-white'
-                    : 'bg-[#F1C99B] text-[#29236F]'
+                    ? 'bg-white/20 text-white'
+                    : 'bg-[#1E1B4B]/10 text-[#1E1B4B]'
                 }`}
               >
                 {pendingIncomingCount}
@@ -176,10 +176,10 @@ export default function RequestsDashboard() {
             role="tab"
             aria-selected={activeTab === 'outgoing'}
             onClick={() => setActiveTab('outgoing')}
-            className={`inline-flex items-center gap-2 rounded-lg px-4 py-2 text-sm font-semibold transition-colors cursor-pointer ${
+            className={`inline-flex items-center justify-center gap-2.5 px-5 py-2.5 rounded-xl text-sm font-semibold transition-all duration-200 border shadow-xs cursor-pointer ${
               activeTab === 'outgoing'
-                ? 'bg-[#29236F] text-white'
-                : 'border border-[#E8E0D5] bg-[#F8F6F1] text-[#555184] hover:text-[#29236F]'
+                ? 'bg-[#1E1B4B] text-white border-[#1E1B4B] shadow-sm'
+                : 'bg-[#F4ECE1] text-[#1E1B4B] border-[#E2D4C0] hover:bg-[#EAE0D1]'
             }`}
           >
             <Send className="h-4 w-4" />
@@ -188,7 +188,7 @@ export default function RequestsDashboard() {
               className={`rounded-full px-2 py-0.5 text-xs font-bold ${
                 activeTab === 'outgoing'
                   ? 'bg-white/20 text-white'
-                  : 'bg-[#EFE9DF] text-[#555184]'
+                  : 'bg-[#1E1B4B]/10 text-[#1E1B4B]'
               }`}
             >
               {outgoing.length}

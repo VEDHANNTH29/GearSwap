@@ -141,10 +141,10 @@ export default function Navbar() {
   };
 
   const desktopNavLinkClass = (isActive, displayClass = 'inline-flex') =>
-    `${displayClass} items-center rounded-full border px-3.5 py-1.5 text-xs whitespace-nowrap transition lg:px-4 lg:text-[13px] xl:text-sm ${
+    `${displayClass} items-center rounded-full border px-3.5 py-1.5 text-xs text-[#1E1B4B] whitespace-nowrap transition lg:px-4 lg:text-[13px] xl:text-sm ${
       isActive
-        ? 'border-[#1E1B5E]/25 bg-[#F1CE9B]/85 text-[#1E1B5E] font-semibold shadow-2xs'
-        : 'border-[#1E1B5E]/15 bg-[#F1CE9B]/45 text-[#1E1B5E] font-medium hover:bg-[#F1CE9B]/80'
+        ? 'border-[#DFCCB0] bg-[#EFE2CE] font-semibold shadow-2xs'
+        : 'border-[#EAE0D0] bg-[#FAF4EB] font-medium hover:bg-[#F3E9D8]'
     }`;
 
   const isCategoryFilterActive =
@@ -218,16 +218,16 @@ export default function Navbar() {
                 setOpenMenu((prev) => (prev === 'categories' ? null : 'categories'))
               }
               aria-expanded={openMenu === 'categories'}
-              className={`relative inline-flex items-center gap-1 rounded-full border px-3.5 py-1.5 text-xs text-[#1E1B5E] whitespace-nowrap transition cursor-pointer lg:px-4 lg:text-[13px] xl:text-sm ${
+              className={`relative inline-flex items-center gap-1 rounded-full border px-3.5 py-1.5 text-xs text-[#1E1B4B] whitespace-nowrap transition cursor-pointer lg:px-4 lg:text-[13px] xl:text-sm ${
                 openMenu === 'categories' || isCategoryFilterActive
-                  ? 'border-[#1E1B5E]/25 bg-[#F1CE9B]/85 font-semibold shadow-2xs'
-                  : 'border-[#1E1B5E]/15 bg-[#F1CE9B]/45 font-medium hover:bg-[#F1CE9B]/80'
+                  ? 'border-[#DFCCB0] bg-[#EFE2CE] font-semibold shadow-2xs'
+                  : 'border-[#EAE0D0] bg-[#FAF4EB] font-medium hover:bg-[#F3E9D8]'
               }`}
             >
               <span>Categories</span>
               <ChevronDown
                 className={`h-3.5 w-3.5 transition-transform duration-150 ${
-                  openMenu === 'categories' ? 'rotate-180 text-[#1E1B5E]' : ''
+                  openMenu === 'categories' ? 'rotate-180 text-[#1E1B4B]' : ''
                 }`}
               />
             </button>
@@ -256,16 +256,16 @@ export default function Navbar() {
                 setOpenMenu((prev) => (prev === 'departments' ? null : 'departments'))
               }
               aria-expanded={openMenu === 'departments'}
-              className={`relative inline-flex items-center gap-1 rounded-full border px-3.5 py-1.5 text-xs text-[#1E1B5E] whitespace-nowrap transition cursor-pointer lg:px-4 lg:text-[13px] xl:text-sm ${
+              className={`relative inline-flex items-center gap-1 rounded-full border px-3.5 py-1.5 text-xs text-[#1E1B4B] whitespace-nowrap transition cursor-pointer lg:px-4 lg:text-[13px] xl:text-sm ${
                 openMenu === 'departments' || isDepartmentFilterActive
-                  ? 'border-[#1E1B5E]/25 bg-[#F1CE9B]/85 font-semibold shadow-2xs'
-                  : 'border-[#1E1B5E]/15 bg-[#F1CE9B]/45 font-medium hover:bg-[#F1CE9B]/80'
+                  ? 'border-[#DFCCB0] bg-[#EFE2CE] font-semibold shadow-2xs'
+                  : 'border-[#EAE0D0] bg-[#FAF4EB] font-medium hover:bg-[#F3E9D8]'
               }`}
             >
               <span>Departments</span>
               <ChevronDown
                 className={`h-3.5 w-3.5 transition-transform duration-150 ${
-                  openMenu === 'departments' ? 'rotate-180 text-[#1E1B5E]' : ''
+                  openMenu === 'departments' ? 'rotate-180 text-[#1E1B4B]' : ''
                 }`}
               />
             </button>
@@ -343,10 +343,10 @@ export default function Navbar() {
                   }}
                   aria-expanded={searchOpen}
                   aria-label="Search marketplace"
-                  className={`inline-flex h-9 w-9 items-center justify-center rounded-full border text-[#1E1B5E] transition cursor-pointer ${
+                  className={`inline-flex h-9 w-9 items-center justify-center rounded-full border text-[#1E1B4B] transition cursor-pointer ${
                     searchOpen
-                      ? 'border-[#1E1B5E]/25 bg-[#F1CE9B]/85 shadow-2xs'
-                      : 'border-[#1E1B5E]/15 bg-[#F1CE9B]/45 hover:bg-[#F1CE9B]/80'
+                      ? 'border-[#DFCCB0] bg-[#EFE2CE] shadow-2xs'
+                      : 'border-[#EAE0D0] bg-[#FAF4EB] hover:bg-[#F3E9D8]'
                   }`}
                 >
                   {searchOpen ? <X className="h-4 w-4" /> : <Search className="h-4 w-4" />}
@@ -395,18 +395,22 @@ export default function Navbar() {
                   }
                   aria-expanded={openMenu === 'account'}
                   aria-label="User profile menu"
-                  className="inline-flex items-center gap-1.5 rounded-full border border-[#1E1B5E]/15 bg-[#F1CE9B]/45 px-2.5 py-1 text-[#1E1B5E] transition hover:bg-[#F1CE9B]/80 cursor-pointer lg:gap-2 lg:px-3.5 lg:py-1.5"
+                  className={`inline-flex items-center gap-1.5 rounded-full border px-2.5 py-1 text-[#1E1B4B] transition cursor-pointer lg:gap-2 lg:px-3.5 lg:py-1.5 ${
+                    openMenu === 'account'
+                      ? 'border-[#DFCCB0] bg-[#EFE2CE] shadow-2xs'
+                      : 'border-[#EAE0D0] bg-[#FAF4EB] hover:bg-[#F3E9D8]'
+                  }`}
                 >
-                  <span className="flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-[#29236F] text-xs font-bold text-white">
+                  <span className="flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-[#1E1B4B] text-xs font-bold text-white">
                     {userInitial}
                   </span>
-                  <span className="hidden max-w-20 truncate text-xs font-medium text-[#1E1B5E] lg:inline">
+                  <span className="hidden max-w-20 truncate text-xs font-medium text-[#1E1B4B] lg:inline">
                     {user.name}
                   </span>
                   <span className="hidden rounded-full border border-emerald-200/80 bg-emerald-50 px-2 py-0.5 text-[11px] font-semibold text-[#10A982] xl:inline">
                     {user.department || 'New'}
                   </span>
-                  <ChevronDown className="h-3.5 w-3.5 text-[#1E1B5E]" />
+                  <ChevronDown className="h-3.5 w-3.5 text-[#1E1B4B]" />
                 </button>
 
                 {openMenu === 'account' && (
@@ -484,7 +488,7 @@ export default function Navbar() {
           ) : (
             <Link
               to="/login"
-              className="hidden items-center gap-1.5 rounded-full border border-[#1E1B5E]/15 bg-[#F1CE9B]/45 px-4 py-1.5 text-sm font-medium text-[#1E1B5E] transition hover:bg-[#F1CE9B]/80 md:inline-flex whitespace-nowrap"
+              className="hidden items-center gap-1.5 rounded-full border border-[#EAE0D0] bg-[#FAF4EB] px-4 py-1.5 text-sm font-medium text-[#1E1B4B] transition hover:bg-[#F3E9D8] md:inline-flex whitespace-nowrap"
             >
               <LogIn className="h-4 w-4" />
               <span>Login / Sign Up</span>
@@ -496,7 +500,7 @@ export default function Navbar() {
                 type="button"
                 onClick={() => setMobileMenuOpen((prev) => !prev)}
                 aria-label={mobileMenuOpen ? 'Close navigation menu' : 'Open navigation menu'}
-                className="inline-flex h-10 w-10 items-center justify-center rounded-full border border-[#1E1B5E]/15 bg-[#F1CE9B]/45 text-[#1E1B5E] hover:bg-[#F1CE9B]/80 md:hidden cursor-pointer"
+                className="inline-flex h-10 w-10 items-center justify-center rounded-full border border-[#EAE0D0] bg-[#FAF4EB] text-[#1E1B4B] hover:bg-[#F3E9D8] md:hidden cursor-pointer"
               >
                 {mobileMenuOpen ? <X className="h-5 w-5" /> : <Menu className="h-5 w-5" />}
               </button>

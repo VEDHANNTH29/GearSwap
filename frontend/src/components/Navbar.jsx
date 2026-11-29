@@ -14,6 +14,7 @@ import {
   X,
 } from 'lucide-react';
 import { useEffect, useRef, useState } from 'react';
+import { createPortal } from 'react-dom';
 import { Link, NavLink, useLocation, useNavigate } from 'react-router-dom';
 import { CATEGORIES, DEPARTMENTS } from '../constants/marketplace';
 import { useAuth } from '../context/AuthContext';
@@ -140,10 +141,10 @@ export default function Navbar() {
   };
 
   const desktopNavLinkClass = (isActive, displayClass = 'inline-flex') =>
-    `${displayClass} items-center rounded-full px-3.5 py-1.5 text-xs whitespace-nowrap transition-all lg:text-[13px] xl:text-sm ${
+    `${displayClass} items-center rounded-full border px-3.5 py-1.5 text-xs whitespace-nowrap transition lg:px-4 lg:text-[13px] xl:text-sm ${
       isActive
-        ? 'bg-stone-900/5 backdrop-blur-sm text-stone-950 font-medium'
-        : 'font-medium text-[#29236F]/80 hover:bg-stone-900/5 hover:text-[#29236F]'
+        ? 'border-[#1E1B5E]/25 bg-[#F1CE9B]/85 text-[#1E1B5E] font-semibold shadow-2xs'
+        : 'border-[#1E1B5E]/15 bg-[#F1CE9B]/45 text-[#1E1B5E] font-medium hover:bg-[#F1CE9B]/80'
     }`;
 
   const isCategoryFilterActive =
@@ -158,6 +159,7 @@ export default function Navbar() {
   const isLoginPage = location.pathname === '/login';
 
   return (
+    <>
     <header
       ref={navRef}
       className={`sticky top-0 z-40 m-0 border-t-0 ${
@@ -216,16 +218,16 @@ export default function Navbar() {
                 setOpenMenu((prev) => (prev === 'categories' ? null : 'categories'))
               }
               aria-expanded={openMenu === 'categories'}
-              className={`relative inline-flex items-center gap-1 rounded-full px-3.5 py-1.5 text-xs font-medium whitespace-nowrap transition-all cursor-pointer lg:text-[13px] xl:text-sm ${
+              className={`relative inline-flex items-center gap-1 rounded-full border px-3.5 py-1.5 text-xs text-[#1E1B5E] whitespace-nowrap transition cursor-pointer lg:px-4 lg:text-[13px] xl:text-sm ${
                 openMenu === 'categories' || isCategoryFilterActive
-                  ? 'bg-stone-900/5 backdrop-blur-sm text-stone-950 font-medium'
-                  : 'text-[#29236F]/80 hover:bg-stone-900/5 hover:text-[#29236F]'
+                  ? 'border-[#1E1B5E]/25 bg-[#F1CE9B]/85 font-semibold shadow-2xs'
+                  : 'border-[#1E1B5E]/15 bg-[#F1CE9B]/45 font-medium hover:bg-[#F1CE9B]/80'
               }`}
             >
               <span>Categories</span>
               <ChevronDown
                 className={`h-3.5 w-3.5 transition-transform duration-150 ${
-                  openMenu === 'categories' ? 'rotate-180 text-[#4338CA]' : ''
+                  openMenu === 'categories' ? 'rotate-180 text-[#1E1B5E]' : ''
                 }`}
               />
             </button>
@@ -254,16 +256,16 @@ export default function Navbar() {
                 setOpenMenu((prev) => (prev === 'departments' ? null : 'departments'))
               }
               aria-expanded={openMenu === 'departments'}
-              className={`relative inline-flex items-center gap-1 rounded-full px-3.5 py-1.5 text-xs font-medium whitespace-nowrap transition-all cursor-pointer lg:text-[13px] xl:text-sm ${
+              className={`relative inline-flex items-center gap-1 rounded-full border px-3.5 py-1.5 text-xs text-[#1E1B5E] whitespace-nowrap transition cursor-pointer lg:px-4 lg:text-[13px] xl:text-sm ${
                 openMenu === 'departments' || isDepartmentFilterActive
-                  ? 'bg-stone-900/5 backdrop-blur-sm text-stone-950 font-medium'
-                  : 'text-[#29236F]/80 hover:bg-stone-900/5 hover:text-[#29236F]'
+                  ? 'border-[#1E1B5E]/25 bg-[#F1CE9B]/85 font-semibold shadow-2xs'
+                  : 'border-[#1E1B5E]/15 bg-[#F1CE9B]/45 font-medium hover:bg-[#F1CE9B]/80'
               }`}
             >
               <span>Departments</span>
               <ChevronDown
                 className={`h-3.5 w-3.5 transition-transform duration-150 ${
-                  openMenu === 'departments' ? 'rotate-180 text-[#4338CA]' : ''
+                  openMenu === 'departments' ? 'rotate-180 text-[#1E1B5E]' : ''
                 }`}
               />
             </button>
@@ -341,10 +343,10 @@ export default function Navbar() {
                   }}
                   aria-expanded={searchOpen}
                   aria-label="Search marketplace"
-                  className={`inline-flex h-9 w-9 items-center justify-center rounded-lg border bg-white/80 backdrop-blur-sm transition-colors cursor-pointer ${
+                  className={`inline-flex h-9 w-9 items-center justify-center rounded-full border text-[#1E1B5E] transition cursor-pointer ${
                     searchOpen
-                      ? 'border-[#4338CA] text-[#4338CA]'
-                      : 'border-stone-200/70 text-[#29236F]/80 hover:border-[#4338CA]/40 hover:text-[#4338CA]'
+                      ? 'border-[#1E1B5E]/25 bg-[#F1CE9B]/85 shadow-2xs'
+                      : 'border-[#1E1B5E]/15 bg-[#F1CE9B]/45 hover:bg-[#F1CE9B]/80'
                   }`}
                 >
                   {searchOpen ? <X className="h-4 w-4" /> : <Search className="h-4 w-4" />}
@@ -393,34 +395,34 @@ export default function Navbar() {
                   }
                   aria-expanded={openMenu === 'account'}
                   aria-label="User profile menu"
-                  className="inline-flex items-center gap-1 rounded-lg border border-stone-200/70 bg-white/80 backdrop-blur-sm px-1.5 py-1 hover:border-[#4338CA]/40 transition-colors cursor-pointer lg:gap-2 lg:px-2.5 lg:py-1.5"
+                  className="inline-flex items-center gap-1.5 rounded-full border border-[#1E1B5E]/15 bg-[#F1CE9B]/45 px-2.5 py-1 text-[#1E1B5E] transition hover:bg-[#F1CE9B]/80 cursor-pointer lg:gap-2 lg:px-3.5 lg:py-1.5"
                 >
                   <span className="flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-[#29236F] text-xs font-bold text-white">
                     {userInitial}
                   </span>
-                  <span className="hidden max-w-20 truncate text-xs font-semibold text-[#29236F] lg:inline">
+                  <span className="hidden max-w-20 truncate text-xs font-medium text-[#1E1B5E] lg:inline">
                     {user.name}
                   </span>
-                  <span className="hidden rounded-md border border-emerald-200/80 bg-emerald-50 px-1.5 py-0.5 text-[11px] font-semibold text-[#10A982] xl:inline">
+                  <span className="hidden rounded-full border border-emerald-200/80 bg-emerald-50 px-2 py-0.5 text-[11px] font-semibold text-[#10A982] xl:inline">
                     {user.department || 'New'}
                   </span>
-                  <ChevronDown className="h-3.5 w-3.5 text-[#555184]" />
+                  <ChevronDown className="h-3.5 w-3.5 text-[#1E1B5E]" />
                 </button>
 
                 {openMenu === 'account' && (
-                  <div className="absolute right-0 top-11 z-50 w-56 rounded-2xl border border-white/60 bg-white/90 p-1.5 shadow-xl backdrop-blur-xl">
-                    <div className="border-b border-[#E6DDD0] px-3 py-2">
+                  <div className="absolute right-0 top-11 z-50 w-56 rounded-2xl border border-[#E8E0D5] bg-[#F1C99B] p-1.5 shadow-xl">
+                    <div className="border-b border-[#29236F]/15 px-3 py-2">
                       <div className="flex items-center justify-between gap-2">
                         <p className="truncate text-xs font-semibold text-[#29236F]">
                           {user.name}
                         </p>
                         {user.department && (
-                          <span className="rounded bg-emerald-50 px-1.5 py-0.5 text-[10px] font-semibold text-[#10A982]">
+                          <span className="rounded bg-[#F8F6F1] px-1.5 py-0.5 text-[10px] font-semibold text-[#10A982]">
                             {user.department}
                           </span>
                         )}
                       </div>
-                      <p className="truncate text-[11px] text-[#555184]">
+                      <p className="truncate text-[11px] text-[#29236F]/80">
                         {user.email}
                       </p>
                       {user.isCollegeVerified && (
@@ -430,7 +432,7 @@ export default function Navbar() {
                     <Link
                       to="/post-item"
                       onClick={() => setOpenMenu(null)}
-                      className="mt-1 flex items-center gap-2 rounded-lg px-3 py-2 text-sm font-medium text-[#29236F] hover:bg-[#F8F6F1] hover:text-[#4338CA]"
+                      className="mt-1 flex items-center gap-2 rounded-lg px-3 py-2 text-sm font-medium text-[#29236F] hover:bg-[#F8F6F1]/75 transition-colors"
                     >
                       <Plus className="h-4 w-4 text-[#D58218]" />
                       <span>Post Your Gear</span>
@@ -438,7 +440,7 @@ export default function Navbar() {
                     <Link
                       to="/my-listings"
                       onClick={() => setOpenMenu(null)}
-                      className="flex items-center gap-2 rounded-lg px-3 py-2 text-sm font-medium text-[#29236F] hover:bg-[#F8F6F1] hover:text-[#4338CA]"
+                      className="flex items-center gap-2 rounded-lg px-3 py-2 text-sm font-medium text-[#29236F] hover:bg-[#F8F6F1]/75 transition-colors"
                     >
                       <Package className="h-4 w-4 text-[#555184]" />
                       <span>My Listings</span>
@@ -446,23 +448,23 @@ export default function Navbar() {
                     <Link
                       to="/requests"
                       onClick={() => setOpenMenu(null)}
-                      className="flex items-center justify-between rounded-lg px-3 py-2 text-sm font-medium text-[#29236F] hover:bg-[#F8F6F1] hover:text-[#4338CA]"
+                      className="flex items-center justify-between rounded-lg px-3 py-2 text-sm font-medium text-[#29236F] hover:bg-[#F8F6F1]/75 transition-colors"
                     >
                       <span className="inline-flex items-center gap-2">
                         <ListChecks className="h-4 w-4 text-[#555184]" />
                         <span>Requests</span>
                       </span>
                       {pendingCount > 0 && (
-                        <span className="rounded-full bg-emerald-100 px-1.5 py-0.5 text-[11px] font-bold text-[#10A982]">
+                        <span className="rounded-full bg-[#F8F6F1] px-1.5 py-0.5 text-[11px] font-bold text-[#10A982]">
                           {pendingCount}
                         </span>
                       )}
                     </Link>
-                    <div className="my-1 border-t border-[#E6DDD0]" />
+                    <div className="my-1 border-t border-[#29236F]/15" />
                     <button
                       type="button"
                       onClick={openDeleteAccountModal}
-                      className="flex w-full items-center gap-2 rounded-lg px-3 py-2 text-left text-sm font-medium text-rose-700 hover:bg-rose-50 transition-colors cursor-pointer"
+                      className="flex w-full items-center gap-2 rounded-lg px-3 py-2 text-left text-sm font-semibold text-rose-700 hover:bg-rose-50/85 transition-colors cursor-pointer"
                     >
                       <Trash2 className="h-4 w-4" />
                       <span>Delete Account</span>
@@ -470,7 +472,7 @@ export default function Navbar() {
                     <button
                       type="button"
                       onClick={handleLogout}
-                      className="flex w-full items-center gap-2 rounded-lg px-3 py-2 text-left text-sm font-medium text-[#555184] hover:bg-[#F8F6F1] hover:text-[#29236F] transition-colors cursor-pointer"
+                      className="flex w-full items-center gap-2 rounded-lg px-3 py-2 text-left text-sm font-medium text-[#29236F] hover:bg-[#F8F6F1]/75 transition-colors cursor-pointer"
                     >
                       <LogOut className="h-4 w-4" />
                       <span>Logout</span>
@@ -482,7 +484,7 @@ export default function Navbar() {
           ) : (
             <Link
               to="/login"
-              className="hidden items-center gap-1.5 rounded-lg border border-[#E6DDD0] bg-white px-3.5 py-2 text-sm font-semibold text-[#29236F] hover:border-[#4338CA]/50 hover:text-[#4338CA] md:inline-flex transition-colors whitespace-nowrap"
+              className="hidden items-center gap-1.5 rounded-full border border-[#1E1B5E]/15 bg-[#F1CE9B]/45 px-4 py-1.5 text-sm font-medium text-[#1E1B5E] transition hover:bg-[#F1CE9B]/80 md:inline-flex whitespace-nowrap"
             >
               <LogIn className="h-4 w-4" />
               <span>Login / Sign Up</span>
@@ -494,7 +496,7 @@ export default function Navbar() {
                 type="button"
                 onClick={() => setMobileMenuOpen((prev) => !prev)}
                 aria-label={mobileMenuOpen ? 'Close navigation menu' : 'Open navigation menu'}
-                className="inline-flex h-10 w-10 items-center justify-center rounded-lg border border-[#E6DDD0] bg-white text-[#29236F] hover:bg-[#F8F6F1] md:hidden cursor-pointer"
+                className="inline-flex h-10 w-10 items-center justify-center rounded-full border border-[#1E1B5E]/15 bg-[#F1CE9B]/45 text-[#1E1B5E] hover:bg-[#F1CE9B]/80 md:hidden cursor-pointer"
               >
                 {mobileMenuOpen ? <X className="h-5 w-5" /> : <Menu className="h-5 w-5" />}
               </button>
@@ -658,23 +660,25 @@ export default function Navbar() {
           )}
         </div>
       )}
+    </header>
 
-      {deleteModalOpen && (
+    {deleteModalOpen &&
+      createPortal(
         <div
-          className="fixed inset-0 z-50 flex items-center justify-center p-4"
+          className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-900/40 backdrop-blur-xs"
           role="dialog"
           aria-modal="true"
           aria-labelledby="delete-account-title"
+          onClick={() => {
+            if (!isDeletingAccount) setDeleteModalOpen(false);
+          }}
         >
           <div
-            className="fixed inset-0 bg-stone-950/40 backdrop-blur-sm"
-            onClick={() => {
-              if (!isDeletingAccount) setDeleteModalOpen(false);
-            }}
-          />
-          <div className="relative z-10 w-full max-w-md rounded-2xl border border-white/60 bg-white/95 p-6 shadow-2xl backdrop-blur-xl space-y-4">
-            <div className="flex items-start gap-3">
-              <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-rose-100 text-rose-600">
+            onClick={(event) => event.stopPropagation()}
+            className="relative w-full max-w-md rounded-2xl border border-[#E8E0D5] bg-[#F1C99B] p-6 sm:p-7 shadow-2xl space-y-5"
+          >
+            <div className="flex items-start gap-3.5">
+              <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-rose-100 text-rose-600 border border-rose-200/70">
                 <AlertTriangle className="h-5 w-5" />
               </div>
               <div>
@@ -684,7 +688,7 @@ export default function Navbar() {
                 >
                   Permanently Delete Account?
                 </h2>
-                <p className="mt-1 text-sm text-[#555184]">
+                <p className="mt-1.5 text-sm leading-relaxed text-[#29236F]/85">
                   This action cannot be undone. All your profile data, listed gear items,
                   and exchange requests will be permanently erased from GearSwap.
                 </p>
@@ -700,12 +704,12 @@ export default function Navbar() {
               </p>
             )}
 
-            <div className="flex items-center justify-end gap-2.5 pt-2">
+            <div className="flex items-center justify-end gap-2.5 pt-1">
               <button
                 type="button"
                 disabled={isDeletingAccount}
                 onClick={() => setDeleteModalOpen(false)}
-                className="rounded-lg border border-[#E8E0D5] bg-white px-4 py-2 text-sm font-semibold text-[#555184] hover:bg-[#F8F6F1] disabled:opacity-50 cursor-pointer"
+                className="rounded-lg border border-[#29236F]/20 bg-[#F8F6F1] px-4 py-2 text-sm font-semibold text-[#29236F] hover:bg-white disabled:opacity-50 transition-colors cursor-pointer"
               >
                 Cancel
               </button>
@@ -713,15 +717,16 @@ export default function Navbar() {
                 type="button"
                 disabled={isDeletingAccount}
                 onClick={handleConfirmDeleteAccount}
-                className="inline-flex items-center gap-1.5 rounded-lg bg-rose-600 px-4 py-2 text-sm font-semibold text-white hover:bg-rose-700 disabled:opacity-60 transition-colors cursor-pointer"
+                className="inline-flex items-center gap-1.5 rounded-lg bg-rose-600 px-4 py-2 text-sm font-semibold text-white shadow-2xs hover:bg-rose-700 disabled:opacity-60 transition-colors cursor-pointer"
               >
                 {isDeletingAccount && <Loader2 className="h-4 w-4 animate-spin" />}
                 <span>{isDeletingAccount ? 'Deleting...' : 'Delete Permanently'}</span>
               </button>
             </div>
           </div>
-        </div>
+        </div>,
+        document.body
       )}
-    </header>
+    </>
   );
 }

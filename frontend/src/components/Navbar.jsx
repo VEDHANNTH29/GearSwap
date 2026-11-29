@@ -410,19 +410,19 @@ export default function Navbar() {
                 </button>
 
                 {openMenu === 'account' && (
-                  <div className="absolute right-0 top-11 z-50 w-56 rounded-2xl border border-[#E8E0D5] bg-[#F1C99B] p-1.5 shadow-xl">
-                    <div className="border-b border-[#29236F]/15 px-3 py-2">
+                  <div className="absolute right-0 top-11 z-50 w-56 rounded-2xl border border-[#EADAC4] bg-[#FAF3E8] p-1.5 shadow-xl">
+                    <div className="border-b border-[#EADAC4] px-3 py-2">
                       <div className="flex items-center justify-between gap-2">
-                        <p className="truncate text-xs font-semibold text-[#29236F]">
+                        <p className="truncate text-xs font-semibold text-[#1E1B4B]">
                           {user.name}
                         </p>
                         {user.department && (
-                          <span className="rounded bg-[#F8F6F1] px-1.5 py-0.5 text-[10px] font-semibold text-[#10A982]">
+                          <span className="rounded bg-[#F3E6D3] px-1.5 py-0.5 text-[10px] font-semibold text-[#10A982]">
                             {user.department}
                           </span>
                         )}
                       </div>
-                      <p className="truncate text-[11px] text-[#29236F]/80">
+                      <p className="truncate text-[11px] text-[#1E1B4B]/75">
                         {user.email}
                       </p>
                       {user.isCollegeVerified && (
@@ -432,7 +432,7 @@ export default function Navbar() {
                     <Link
                       to="/post-item"
                       onClick={() => setOpenMenu(null)}
-                      className="mt-1 flex items-center gap-2 rounded-lg px-3 py-2 text-sm font-medium text-[#29236F] hover:bg-[#F8F6F1]/75 transition-colors"
+                      className="mt-1 flex items-center gap-2 rounded-lg px-3 py-2 text-sm font-medium text-[#1E1B4B] hover:bg-[#F3E6D3] transition-colors"
                     >
                       <Plus className="h-4 w-4 text-[#D58218]" />
                       <span>Post Your Gear</span>
@@ -440,7 +440,7 @@ export default function Navbar() {
                     <Link
                       to="/my-listings"
                       onClick={() => setOpenMenu(null)}
-                      className="flex items-center gap-2 rounded-lg px-3 py-2 text-sm font-medium text-[#29236F] hover:bg-[#F8F6F1]/75 transition-colors"
+                      className="flex items-center gap-2 rounded-lg px-3 py-2 text-sm font-medium text-[#1E1B4B] hover:bg-[#F3E6D3] transition-colors"
                     >
                       <Package className="h-4 w-4 text-[#555184]" />
                       <span>My Listings</span>
@@ -448,23 +448,23 @@ export default function Navbar() {
                     <Link
                       to="/requests"
                       onClick={() => setOpenMenu(null)}
-                      className="flex items-center justify-between rounded-lg px-3 py-2 text-sm font-medium text-[#29236F] hover:bg-[#F8F6F1]/75 transition-colors"
+                      className="flex items-center justify-between rounded-lg px-3 py-2 text-sm font-medium text-[#1E1B4B] hover:bg-[#F3E6D3] transition-colors"
                     >
                       <span className="inline-flex items-center gap-2">
                         <ListChecks className="h-4 w-4 text-[#555184]" />
                         <span>Requests</span>
                       </span>
                       {pendingCount > 0 && (
-                        <span className="rounded-full bg-[#F8F6F1] px-1.5 py-0.5 text-[11px] font-bold text-[#10A982]">
+                        <span className="rounded-full bg-[#F3E6D3] px-1.5 py-0.5 text-[11px] font-bold text-[#10A982]">
                           {pendingCount}
                         </span>
                       )}
                     </Link>
-                    <div className="my-1 border-t border-[#29236F]/15" />
+                    <div className="my-1 border-t border-[#EADAC4]" />
                     <button
                       type="button"
                       onClick={openDeleteAccountModal}
-                      className="flex w-full items-center gap-2 rounded-lg px-3 py-2 text-left text-sm font-semibold text-rose-700 hover:bg-rose-50/85 transition-colors cursor-pointer"
+                      className="flex w-full items-center gap-2 rounded-lg px-3 py-2 text-left text-sm font-semibold text-[#DC2626] hover:bg-rose-50 transition-colors cursor-pointer"
                     >
                       <Trash2 className="h-4 w-4" />
                       <span>Delete Account</span>
@@ -472,7 +472,7 @@ export default function Navbar() {
                     <button
                       type="button"
                       onClick={handleLogout}
-                      className="flex w-full items-center gap-2 rounded-lg px-3 py-2 text-left text-sm font-medium text-[#29236F] hover:bg-[#F8F6F1]/75 transition-colors cursor-pointer"
+                      className="flex w-full items-center gap-2 rounded-lg px-3 py-2 text-left text-sm font-medium text-[#1E1B4B] hover:bg-[#F3E6D3] transition-colors cursor-pointer"
                     >
                       <LogOut className="h-4 w-4" />
                       <span>Logout</span>
@@ -675,20 +675,20 @@ export default function Navbar() {
         >
           <div
             onClick={(event) => event.stopPropagation()}
-            className="relative w-full max-w-md rounded-2xl border border-[#E8E0D5] bg-[#F1C99B] p-6 sm:p-7 shadow-2xl space-y-5"
+            className="relative w-full max-w-md rounded-2xl border border-[#EADAC4] bg-[#FAF3E8] p-6 sm:p-7 shadow-2xl space-y-5"
           >
             <div className="flex items-start gap-3.5">
-              <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-rose-100 text-rose-600 border border-rose-200/70">
+              <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-rose-100 text-[#DC2626] border border-rose-200/70">
                 <AlertTriangle className="h-5 w-5" />
               </div>
               <div>
                 <h2
                   id="delete-account-title"
-                  className="font-editorial text-lg font-bold text-[#29236F]"
+                  className="font-editorial text-lg font-bold text-[#1E1B4B]"
                 >
                   Permanently Delete Account?
                 </h2>
-                <p className="mt-1.5 text-sm leading-relaxed text-[#29236F]/85">
+                <p className="mt-1.5 text-sm leading-relaxed text-[#1E1B4B]/80">
                   This action cannot be undone. All your profile data, listed gear items,
                   and exchange requests will be permanently erased from GearSwap.
                 </p>
@@ -709,7 +709,7 @@ export default function Navbar() {
                 type="button"
                 disabled={isDeletingAccount}
                 onClick={() => setDeleteModalOpen(false)}
-                className="rounded-lg border border-[#29236F]/20 bg-[#F8F6F1] px-4 py-2 text-sm font-semibold text-[#29236F] hover:bg-white disabled:opacity-50 transition-colors cursor-pointer"
+                className="rounded-lg border border-[#EADAC4] bg-[#F3E6D3] px-4 py-2 text-sm font-semibold text-[#1E1B4B] hover:bg-[#EADAC4]/70 disabled:opacity-50 transition-colors cursor-pointer"
               >
                 Cancel
               </button>
@@ -717,7 +717,7 @@ export default function Navbar() {
                 type="button"
                 disabled={isDeletingAccount}
                 onClick={handleConfirmDeleteAccount}
-                className="inline-flex items-center gap-1.5 rounded-lg bg-rose-600 px-4 py-2 text-sm font-semibold text-white shadow-2xs hover:bg-rose-700 disabled:opacity-60 transition-colors cursor-pointer"
+                className="inline-flex items-center gap-1.5 rounded-lg bg-[#DC2626] px-4 py-2 text-sm font-semibold text-white shadow-2xs hover:bg-red-700 disabled:opacity-60 transition-colors cursor-pointer"
               >
                 {isDeletingAccount && <Loader2 className="h-4 w-4 animate-spin" />}
                 <span>{isDeletingAccount ? 'Deleting...' : 'Delete Permanently'}</span>

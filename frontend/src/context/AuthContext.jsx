@@ -1,5 +1,6 @@
 import { createContext, useCallback, useContext, useEffect, useState } from 'react';
 import {
+  checkBackendHealth,
   completeStudentProfile,
   deleteCurrentUserAccount,
   getCurrentUser,
@@ -42,7 +43,9 @@ export function AuthProvider({ children }) {
     const storedToken = localStorage.getItem(TOKEN_STORAGE_KEY);
 
     if (!storedToken) {
-      return;
+      const controller = new AbortController();
+      checkBackendHealth(controller.signal).catch(() => {});
+      return () => controller.abort();
     }
 
     let isMounted = true;

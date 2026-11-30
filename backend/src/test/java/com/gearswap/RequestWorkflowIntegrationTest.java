@@ -16,6 +16,7 @@ import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.test.autoconfigure.web.servlet.AutoConfigureMockMvc;
 import org.springframework.boot.test.context.SpringBootTest;
 import org.springframework.http.MediaType;
+import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.test.web.servlet.MockMvc;
 import org.springframework.test.web.servlet.MvcResult;
 
@@ -51,6 +52,9 @@ class RequestWorkflowIntegrationTest {
 
     @Autowired
     private RequestService requestService;
+
+    @Autowired
+    private PasswordEncoder passwordEncoder;
 
     private String ownerToken;
     private String reqAToken;
@@ -89,12 +93,14 @@ class RequestWorkflowIntegrationTest {
             .andExpect(status().isCreated());
 
         User saved = userRepository.findByEmail(email.trim().toLowerCase()).orElseThrow();
+        saved.setOtpCode(passwordEncoder.encode("123456"));
+        userRepository.save(saved);
         MvcResult verifyRes = mockMvc.perform(
                 post("/api/auth/verify-otp")
                     .contentType(MediaType.APPLICATION_JSON)
                     .content(objectMapper.writeValueAsString(Map.of(
                         "email", saved.getEmail(),
-                        "otp", saved.getOtpCode()
+                        "otp", "123456"
                     )))
             )
             .andExpect(status().isOk())

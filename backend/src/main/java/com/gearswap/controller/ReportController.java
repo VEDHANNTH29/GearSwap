@@ -1,5 +1,6 @@
 package com.gearswap.controller;
 
+import com.gearswap.cache.MarketplaceCacheFacade;
 import com.gearswap.dto.report.CreateReportRequest;
 import com.gearswap.dto.report.ReportResponse;
 import com.gearswap.security.UserPrincipal;
@@ -16,13 +17,15 @@ import org.springframework.web.bind.annotation.*;
 public class ReportController {
 
     private final ReportService reportService;
+    private final MarketplaceCacheFacade marketplaceCacheFacade;
 
     @PostMapping
     public ResponseEntity<ReportResponse> createReport(
         @RequestBody(required = false) CreateReportRequest request,
         @AuthenticationPrincipal UserPrincipal principal
     ) {
-        return ResponseEntity.status(HttpStatus.CREATED)
-            .body(reportService.createReport(request, principal.getId()));
+        ReportResponse created = reportService.createReport(request, principal.getId());
+        marketplaceCacheFacade.evictMarketplaceItems();
+        return ResponseEntity.status(HttpStatus.CREATED).body(created);
     }
 }

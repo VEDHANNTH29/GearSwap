@@ -1,5 +1,6 @@
 package com.gearswap.controller;
 
+import com.gearswap.cache.MarketplaceCacheFacade;
 import com.gearswap.dto.auth.*;
 import com.gearswap.security.UserPrincipal;
 import com.gearswap.service.AuthService;
@@ -15,6 +16,7 @@ import org.springframework.web.bind.annotation.*;
 public class AuthController {
 
     private final AuthService authService;
+    private final MarketplaceCacheFacade marketplaceCacheFacade;
 
     @PostMapping("/register")
     public ResponseEntity<AuthResponse> register(@RequestBody(required = false) RegisterRequest request) {
@@ -46,7 +48,9 @@ public class AuthController {
         @AuthenticationPrincipal UserPrincipal principal,
         @RequestBody(required = false) CompleteProfileRequest request
     ) {
-        return ResponseEntity.ok(authService.completeProfile(principal.getId(), request));
+        AuthResponse updated = authService.completeProfile(principal.getId(), request);
+        marketplaceCacheFacade.evictMarketplaceItems();
+        return ResponseEntity.ok(updated);
     }
 
     @GetMapping("/me")

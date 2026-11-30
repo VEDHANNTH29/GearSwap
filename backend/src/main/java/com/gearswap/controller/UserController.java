@@ -1,5 +1,6 @@
 package com.gearswap.controller;
 
+import com.gearswap.cache.MarketplaceCacheFacade;
 import com.gearswap.exception.UnauthorizedException;
 import com.gearswap.model.User;
 import com.gearswap.repository.UserRepository;
@@ -22,11 +23,14 @@ public class UserController {
 
     private final UserService userService;
     private final UserRepository userRepository;
+    private final MarketplaceCacheFacade marketplaceCacheFacade;
 
     @DeleteMapping("/me")
     public ResponseEntity<Map<String, Object>> deleteCurrentUser(Authentication authentication) {
         Long userId = resolveUserId(authentication);
         userService.deleteCurrentUser(userId);
+        marketplaceCacheFacade.evictMarketplaceItems();
+        marketplaceCacheFacade.evictUserPrincipals();
         return ResponseEntity.ok(Map.of(
             "success", true,
             "message", "Your account and all associated listings and requests have been permanently deleted."

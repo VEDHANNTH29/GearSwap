@@ -2,7 +2,6 @@ package com.gearswap.exception;
 
 import jakarta.validation.ConstraintViolationException;
 import lombok.extern.slf4j.Slf4j;
-import org.springframework.core.NestedExceptionUtils;
 import org.springframework.dao.DataIntegrityViolationException;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
@@ -115,12 +114,10 @@ public class GlobalExceptionHandler {
 
     @ExceptionHandler(Exception.class)
     public ResponseEntity<Map<String, Object>> handleGeneric(Exception ex) {
-        ex.printStackTrace();
         log.error("Unhandled server exception", ex);
-        Throwable root = NestedExceptionUtils.getMostSpecificCause(ex);
-        String specificMessage = (root != null && root.getMessage() != null && !root.getMessage().isBlank())
-            ? root.getMessage()
-            : (ex.getMessage() != null && !ex.getMessage().isBlank() ? ex.getMessage() : "Unexpected server error");
-        return buildError(HttpStatus.INTERNAL_SERVER_ERROR, specificMessage);
+        return buildError(
+            HttpStatus.INTERNAL_SERVER_ERROR,
+            "An unexpected server error occurred. Please try again later."
+        );
     }
 }

@@ -1,5 +1,6 @@
 package com.gearswap.controller;
 
+import com.gearswap.cache.MarketplaceCacheFacade;
 import com.gearswap.dto.item.*;
 import com.gearswap.exception.UnauthorizedException;
 import com.gearswap.model.User;
@@ -22,14 +23,16 @@ public class ItemController {
 
     private final ItemService itemService;
     private final UserRepository userRepository;
+    private final MarketplaceCacheFacade marketplaceCacheFacade;
 
     @PostMapping
     public ResponseEntity<ItemResponse> createItem(
         @RequestBody(required = false) CreateItemRequest request,
         Authentication authentication
     ) {
-        return ResponseEntity.status(HttpStatus.CREATED)
-            .body(itemService.createItem(request, resolveUserId(authentication)));
+        ItemResponse created = itemService.createItem(request, resolveUserId(authentication));
+        marketplaceCacheFacade.evictMarketplaceItems();
+        return ResponseEntity.status(HttpStatus.CREATED).body(created);
     }
 
     @GetMapping
@@ -44,7 +47,7 @@ public class ItemController {
         @RequestParam(required = false) String limit
     ) {
         return ResponseEntity.ok(
-            itemService.getMarketplaceItems(category, listingType, department, semester, search, urgentOnly, page, limit)
+            marketplaceCacheFacade.getMarketplaceItems(category, listingType, department, semester, search, urgentOnly, page, limit)
         );
     }
 
@@ -59,6 +62,7 @@ public class ItemController {
         Authentication authentication
     ) {
         itemService.deleteItem(id, resolveUserId(authentication));
+        marketplaceCacheFacade.evictMarketplaceItems();
         return ResponseEntity.ok(Map.of(
             "success", true,
             "message", "Item deleted successfully."

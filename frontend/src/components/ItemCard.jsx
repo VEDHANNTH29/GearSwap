@@ -98,8 +98,8 @@ export default function ItemCard({
         )}
 
         {item.isUrgent && (
-          <span className="absolute left-3 top-3 rounded-full border border-amber-200/80 bg-amber-50/90 px-2.5 py-0.5 text-[11px] font-semibold text-amber-700 shadow-xs backdrop-blur-md">
-            ⚡ Exam Ready
+          <span className="absolute left-3 top-3 inline-flex items-center justify-center rounded-full border border-[#E5E2DC] bg-[#F7F5F0] px-3.5 py-1 text-xs font-semibold text-[#1E1B4B] shadow-xs">
+            Exam Ready
           </span>
         )}
 

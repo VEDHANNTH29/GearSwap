@@ -420,13 +420,13 @@ export default function Marketplace() {
                     setUrgentOnly((prev) => !prev);
                     setPage(1);
                   }}
-                  className={`rounded-full px-3.5 py-1 text-xs font-semibold transition-colors cursor-pointer ${
+                  className={`inline-flex items-center justify-center rounded-full px-3.5 py-1 text-xs font-semibold transition-all duration-200 border cursor-pointer ${
                     urgentOnly
-                      ? 'bg-indigo-600 text-white shadow-2xs'
-                      : 'border border-slate-200 bg-white text-slate-700 hover:border-indigo-300 hover:text-indigo-600'
+                      ? 'bg-[#1E1B4B] border-[#1E1B4B] text-white shadow-xs'
+                      : 'bg-[#F7F5F0] border-[#E5E2DC] text-[#1E1B4B] hover:bg-[#EFECE4]'
                   }`}
                 >
-                  ⚡ Exam Ready
+                  Exam Ready
                 </button>
               </div>
 

@@ -422,9 +422,13 @@ export default function PostItem() {
 
             <label
               htmlFor="isUrgent"
-              className="flex items-center justify-between rounded-xl border border-slate-200 bg-slate-50 px-4 py-3 text-sm font-semibold text-[#29236F] cursor-pointer"
+              className={`flex items-center justify-between rounded-full border px-4 py-2 text-sm font-semibold transition-all duration-200 cursor-pointer ${
+                formData.isUrgent
+                  ? 'border-[#1E1B4B] bg-[#1E1B4B] text-white shadow-xs'
+                  : 'border-[#E5E2DC] bg-[#F7F5F0] text-[#1E1B4B] hover:bg-[#EFECE4]'
+              }`}
             >
-              <span>⚡ Exam Ready</span>
+              <span>Exam Ready</span>
               <input
                 id="isUrgent"
                 name="isUrgent"
@@ -432,7 +436,7 @@ export default function PostItem() {
                 disabled={isBusy}
                 checked={Boolean(formData.isUrgent)}
                 onChange={handleChange}
-                className="h-4 w-4 rounded accent-indigo-600 cursor-pointer"
+                className="h-4 w-4 rounded accent-[#1E1B4B] cursor-pointer"
               />
             </label>
           </section>

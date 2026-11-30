@@ -136,8 +136,8 @@ export default function ItemDetailsModal({
                   {statusText}
                 </span>
                 {item.isUrgent && (
-                  <span className="rounded-full border border-amber-200 bg-amber-50 px-2.5 py-0.5 text-xs font-semibold text-amber-700">
-                    ⚡ Exam Ready
+                  <span className="inline-flex items-center justify-center rounded-full border border-[#E5E2DC] bg-[#F7F5F0] px-3.5 py-1 text-xs font-semibold text-[#1E1B4B]">
+                    Exam Ready
                   </span>
                 )}
               </div>
